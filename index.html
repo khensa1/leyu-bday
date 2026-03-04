@@ -1,0 +1,1248 @@
+
+
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Puzzle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Quicksand:wght@400;500;600;700&amp;family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    .font-pacifico {
+      font-family: 'Pacifico', cursive;
+    }
+    
+    .font-quicksand {
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    .font-poppins {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+    
+    @keyframes confetti-fall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100%) rotate(720deg); opacity: 0; }
+    }
+     
+        @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.8)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 25px rgba(236, 72, 153, 1)); transform: scale(1.02); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes slide-in {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    
+    @keyframes fade-in {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    
+    .animate-fade-in {
+      animation: fade-in 0.3s ease-out;
+    }
+    
+    .balloon {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confetti-fall 4s linear infinite;
+    }
+
+        .cake {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .bounce-in {
+      animation: bounce-in 0.8s ease-out forwards;
+    }
+    
+    .slide-in {
+      animation: slide-in 0.6s ease-out forwards;
+    }
+    
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    
+    .sparkle {
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    .word-btn {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    
+    .word-btn.found {
+      background: linear-gradient(135deg, #ec4899, #f472b6);
+      color: white;
+      border-color: #be123c;
+      animation: bounce-in 0.5s ease-out;
+    }
+    
+    .word-btn:not(.found):hover {
+      transform: scale(1.05);
+      border-color: #ec4899;
+    }
+    
+    .page-transition {
+      animation: slide-in 0.5s ease-out;
+    }
+    
+    .card-container {
+      perspective: 1000px;
+    }
+    
+    .card {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+     /* Playlist */
+         
+    .title-main {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      color: #ff1493;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .subtitle {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: #ff69b4;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 105, 180, 0.1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: #ff1493;
+      border: 2px solid #ff1493;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: #ff1493;
+      color: white;
+    }
+
+    .playlist-item {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 5px solid #ff69b4;
+    }
+    
+    .playlist-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+    }
+    
+    .youtube-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 10px;
+    }
+    
+    .youtube-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+    }
+    .confetti {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ 
+ </head>
+ <body class="h-full font-poppins" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);">
+  <div id="app" class="h-full w-full overflow-hidden">
+   <!-- PAGE 1: PUZZLE -->
+   <div id="page-puzzle" class="page-transition h-full w-full overflow-y-auto relative">
+    <!-- Background balloons -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+     <div class="balloon" style="position: absolute; top: 10%; left: 5%; animation-delay: 0s;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 15%; right: 8%; animation-delay: 0.5s; font-size: 3rem;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 40%; left: 10%; animation-delay: 1s; font-size: 2.5rem;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 60%; right: 12%; animation-delay: 1.5s;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 80%; left: 15%; animation-delay: 2s; font-size: 2.5rem;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 25%; left: 20%; animation-delay: 0.8s;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 50%; right: 5%; animation-delay: 1.3s; font-size: 3rem;">🎈</div>
+     <div class="balloon" style="position: absolute; top: 70%; left: 25%; animation-delay: 0.3s; font-size: 2.5rem;">🎈</div>
+    </div>
+    <div class="min-h-full w-full flex flex-col items-center justify-center px-4 py-8 relative z-10">
+     <div class="text-center max-w-3xl">
+      <h1 class="font-pacifico text-5xl md:text-6xl mb-3 text-white drop-shadow-lg">Solve The Puzzle To Get In</h1>
+      <p class="text-lg md:text-xl text-white mb-12 drop-shadow-md">Rearrange the letters to find all 5 words! ✨✨</p>
+      <!-- Scrambled words puzzle -->
+      <div class="space-y-6 mb-12">
+       <div class="bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl">
+        <p class="text-gray-600 text-sm mb-2 font-semibold">Word 1 of 4</p>
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="HAPPY" data-letter="Y">Y</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="HAPPY" data-letter="H">H</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="HAPPY" data-letter="A">A</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="HAPPY" data-letter="P">P</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="HAPPY" data-letter="P">P</button>
+        </div>
+        <input type="text" id="answer-1" class="w-full px-4 py-3 border-2 border-pink-300 rounded-lg text-center font-bold text-xl text-pink-600 mb-3" placeholder="Click letters to spell..." readonly> 
+        <button onclick="checkPuzzleAnswer(1, 'HAPPY')" class="w-full bg-gradient-to-r from-pink-500 to-pink-400 hover:from-pink-600 hover:to-pink-500 text-white font-bold py-2 rounded-lg transition-all">Check</button>
+       </div>
+       <div class="bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl">
+        <p class="text-gray-600 text-sm mb-2 font-semibold">Word 2 of 4</p>
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="D">D</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="A">A</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="Y">Y</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="B">B</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="I">I</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="R">R</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="T">T</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="BIRTHDAY" data-letter="H">H</button>
+        </div>
+        <input type="text" id="answer-2" class="w-full px-4 py-3 border-2 border-pink-300 rounded-lg text-center font-bold text-xl text-pink-600 mb-3" placeholder="Click letters to spell..." readonly> 
+        <button onclick="checkPuzzleAnswer(2, 'BIRTHDAY')" class="w-full bg-gradient-to-r from-pink-500 to-pink-400 hover:from-pink-600 hover:to-pink-500 text-white font-bold py-2 rounded-lg transition-all">Check</button>
+       </div>
+       <div class="bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl">
+        <p class="text-gray-600 text-sm mb-2 font-semibold">Word 3 of 4</p>
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LEYAN" data-letter="N">N</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LEYAN" data-letter="A">A</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LEYAN" data-letter="Y">Y</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LEYAN" data-letter="E">E</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LEYAN" data-letter="L">L</button>
+        </div>
+        <input type="text" id="answer-4" class="w-full px-4 py-3 border-2 border-pink-300 rounded-lg text-center font-bold text-xl text-pink-600 mb-3" placeholder="Click letters to spell..." readonly> 
+        <button onclick="checkPuzzleAnswer(4, 'LEYAN')" class="w-full bg-gradient-to-r from-pink-500 to-pink-400 hover:from-pink-600 hover:to-pink-500 text-white font-bold py-2 rounded-lg transition-all">Check</button>
+       </div>
+       <div class="bg-white bg-opacity-90 rounded-2xl p-6 shadow-xl">
+        <p class="text-gray-600 text-sm mb-2 font-semibold">Word 4 of 4</p>
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LOVE" data-letter="E">E</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LOVE" data-letter="V">V</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LOVE" data-letter="L">L</button> 
+         <button class="scramble-letter px-4 py-3 md:px-5 md:py-4 bg-gradient-to-br from-pink-300 to-pink-200 text-pink-800 font-bold text-lg md:text-xl rounded-lg cursor-move shadow-lg hover:shadow-xl transition-shadow" data-word="LOVE" data-letter="O">O</button>
+        </div>
+        <input type="text" id="answer-5" class="w-full px-4 py-3 border-2 border-pink-300 rounded-lg text-center font-bold text-xl text-pink-600 mb-3" placeholder="Click letters to spell..." readonly> 
+        <button onclick="checkPuzzleAnswer(5, 'LOVE')" class="w-full bg-gradient-to-r from-pink-500 to-pink-400 hover:from-pink-600 hover:to-pink-500 text-white font-bold py-2 rounded-lg transition-all">Check</button>
+       </div>
+      </div>
+      <!-- Main GO button --> 
+      <button onclick="checkAllAnswers()" class="px-8 py-4 bg-gradient-to-r from-pink-600 to-pink-500 hover:from-pink-700 hover:to-pink-600 text-white font-bold text-2xl rounded-2xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105"> 🎉 GO! 🎉 </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE 2: MENU (Formerly Celebration) -->
+   <div id="page-celebration" class="page-transition hidden h-full w-full overflow-y-auto">
+    <div class="min-h-full w-full flex flex-col items-center justify-center px-4 py-8 relative">
+     <!-- Confetti container kept for puzzle success animation -->
+     <div id="confetti-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+     
+          <div class="relative z-10 text-center">
+      <div class="cake mb-8 inline-block">
+       <svg class="w-48 h-48 md:w-64 md:h-64" viewbox="0 0 100 100">
+        <!-- Plate -->
+        <ellipse cx="50" cy="90" rx="45" ry="8" fill="#fce7f3" />
+        <!-- Bottom layer -->
+        <rect x="15" y="65" width="70" height="25" rx="3" fill="#f472b6" />
+        <rect x="15" y="65" width="70" height="8" rx="2" fill="#ec4899" />
+        <!-- Middle layer -->
+        <rect x="20" y="45" width="60" height="22" rx="3" fill="#ec4899" />
+        <rect x="20" y="45" width="60" height="7" rx="2" fill="#be123c" />
+        <!-- Top layer -->
+        <rect x="28" y="28" width="44" height="19" rx="3" fill="#fbcfe8" />
+        <rect x="28" y="28" width="44" height="6" rx="2" fill="#f472b6" />
+        <!-- The Number 17 -->
+        <text x="50" y="40" font-family="Pacifico, cursive" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="middle" font-weight="bold">17</text>
+        <!-- Frosting drips -->
+        <path d="M28 28 Q26 35 30 38 Q28 40 32 42" fill="#fbcfe8" />
+        <path d="M72 28 Q74 35 70 38 Q72 40 68 42" fill="#fbcfe8" />
+        <!-- Candles -->
+        <rect x="35" y="14" width="4" height="16" rx="1" fill="#fbbf24" />
+        <rect x="48" y="10" width="4" height="20" rx="1" fill="#fbbf24" />
+        <rect x="61" y="14" width="4" height="16" rx="1" fill="#fbbf24" />
+        <!-- Flames -->
+        <ellipse cx="37" cy="10" rx="3" ry="5" fill="#f97316">
+         <animate attributename="ry" values="5;6;5" dur="0.3s" repeatcount="indefinite" />
+        </ellipse>
+        <ellipse cx="50" cy="6" rx="3" ry="5" fill="#f97316">
+         <animate attributename="ry" values="5;7;5" dur="0.4s" repeatcount="indefinite" />
+        </ellipse>
+        <ellipse cx="63" cy="10" rx="3" ry="5" fill="#f97316">
+         <animate attributename="ry" values="5;6;5" dur="0.35s" repeatcount="indefinite" />
+        </ellipse>
+        <!-- Sprinkles -->
+        <circle cx="25" cy="72" r="2" fill="#fbbf24" />
+        <circle cx="35" cy="78" r="2" fill="#f472b6" />
+        <circle cx="50" cy="70" r="2" fill="#fbbf24" />
+        <circle cx="65" cy="75" r="2" fill="#f472b6" />
+        <circle cx="75" cy="72" r="2" fill="#fbbf24" />
+       </svg>
+      </div>
+      
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+       <!-- Card 1: Messages -->
+       <div class="card card-container bounce-in" style="animation-delay: 0.3s;" onclick="goToPage(3)">
+        <div class="bg-white rounded-2xl p-8 shadow-2xl hover:shadow-3xl transition-shadow cursor-pointer h-full flex flex-col items-center justify-center" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);">
+         <div class="text-6xl mb-4">💌</div>
+         <h3 class="text-2xl font-bold text-pink-600 mb-2">Messages</h3>
+         <p class="text-pink-500 text-sm">From Everyone To You Babes </p>
+         <div class="mt-4 text-3xl">→</div>
+        </div>
+       </div>
+       <!-- Card 2: Playlist -->
+       <div class="card card-container bounce-in" style="animation-delay: 0.5s;" onclick="goToPage(4)">
+        <div class="bg-white rounded-2xl p-8 shadow-2xl hover:shadow-3xl transition-shadow cursor-pointer h-full flex flex-col items-center justify-center" style="background: linear-gradient(135deg, #f9a8d4 0%, #fbcfe8 100%);">
+         <div class="text-6xl mb-4">🎵</div>
+         <h3 class="text-2xl font-bold text-pink-600 mb-2">Playlist</h3>
+         <p class="text-pink-500 text-sm">Birthday Soundtrack</p>
+         <div class="mt-4 text-3xl">→</div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE 3: MESSAGES (Formerly Page 4) -->
+   <div id="page-messages" class="page-transition hidden h-full w-full overflow-y-auto">
+    <div class="min-h-full w-full px-4 py-8">
+     <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="flex items-center gap-4 mb-8">
+       <button onclick="goToPage(2)" class="bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg transition-colors">← Back</button>
+       <h1 class="font-pacifico text-4xl md:text-5xl text-pink-600">From Our Hearts</h1>
+      </div>
+      <!-- Message Cards -->
+      <div id="messages-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <!-- Person 1 -->
+       <div class="message-card bg-gradient-to-br from-pink-200 to-pink-100 rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex flex-col gap-4 h-full">
+         <div class="flex items-start gap-3">
+          <div class="profile-pic-container w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex-shrink-0 overflow-hidden cursor-pointer hover:scale-110 transition-transform" onclick="triggerProfileUpload(this)">
+           <img src="" alt="Profile" class="profile-pic-img w-full h-full object-cover hidden">
+           <div class="profile-pic-placeholder w-full h-full flex items-center justify-center text-3xl md:text-4xl bg-gradient-to-br from-pink-400 to-pink-300">📸</div>
+           <input type="file" accept="image/*" class="hidden profile-upload" onchange="handleProfileUpload(event, this)">
+          </div>
+          <div class="flex-1 min-w-0">
+           <input type="text" class="message-name bg-transparent font-bold text-pink-700 text-lg md:text-xl w-full focus:outline-none border-b-2 border-pink-300 focus:border-pink-500" value="Mom">
+          </div>
+         </div>
+         <textarea class="message-text flex-1 bg-white bg-opacity-60 text-pink-600 font-medium text-sm md:text-base rounded-lg p-3 focus:outline-none focus:bg-opacity-100 resize-none" rows="4" placeholder="Enter message...">Happy birthday to my wonderful child! You make every day brighter with your smile. Here's to another year of beautiful moments together. I love you so much! 💕</textarea>
+         <div class="flex flex-col sm:flex-row gap-2">
+          <label class="flex-1 flex items-center justify-center gap-2 bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer"> 🎙️ <span class="hidden sm:inline">Upload Voice</span> <input type="file" accept="audio/*" class="hidden voice-upload" onchange="handleVoiceUpload(event, this)"> </label> 
+          <button class="delete-message px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-lg text-sm font-semibold transition-colors">Delete</button>
+         </div>
+         <div class="voice-status text-xs text-gray-500 hidden">Voice uploaded ✓</div>
+        </div>
+       </div>
+       <!-- Person 2 -->
+       <div class="message-card bg-gradient-to-br from-pink-100 to-pink-50 rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex flex-col gap-4 h-full">
+         <div class="flex items-start gap-3">
+          <div class="profile-pic-container w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex-shrink-0 overflow-hidden cursor-pointer hover:scale-110 transition-transform" onclick="triggerProfileUpload(this)">
+           <img src="" alt="Profile" class="profile-pic-img w-full h-full object-cover hidden">
+           <div class="profile-pic-placeholder w-full h-full flex items-center justify-center text-3xl md:text-4xl bg-gradient-to-br from-pink-400 to-pink-300">📸</div>
+           <input type="file" accept="image/*" class="hidden profile-upload" onchange="handleProfileUpload(event, this)">
+          </div>
+          <div class="flex-1 min-w-0">
+           <input type="text" class="message-name bg-transparent font-bold text-pink-700 text-lg md:text-xl w-full focus:outline-none border-b-2 border-pink-300 focus:border-pink-500" value="Best Friend">
+          </div>
+         </div>
+         <textarea class="message-text flex-1 bg-white bg-opacity-60 text-pink-600 font-medium text-sm md:text-base rounded-lg p-3 focus:outline-none focus:bg-opacity-100 resize-none" rows="4" placeholder="Enter message...">Cheers to the best person I know! Thank you for all the laughs, the adventures, and for being there through everything. Can't wait to celebrate many more birthdays together! 🎉</textarea>
+         <div class="flex flex-col sm:flex-row gap-2">
+          <label class="flex-1 flex items-center justify-center gap-2 bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer"> 🎙️ <span class="hidden sm:inline">Upload Voice</span> <input type="file" accept="audio/*" class="hidden voice-upload" onchange="handleVoiceUpload(event, this)"> </label> 
+          <button class="delete-message px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-lg text-sm font-semibold transition-colors">Delete</button>
+         </div>
+         <div class="voice-status text-xs text-gray-500 hidden">Voice uploaded ✓</div>
+        </div>
+       </div>
+       <!-- Person 3 -->
+       <div class="message-card bg-gradient-to-br from-pink-200 to-pink-100 rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex flex-col gap-4 h-full">
+         <div class="flex items-start gap-3">
+          <div class="profile-pic-container w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex-shrink-0 overflow-hidden cursor-pointer hover:scale-110 transition-transform" onclick="triggerProfileUpload(this)">
+           <img src="" alt="Profile" class="profile-pic-img w-full h-full object-cover hidden">
+           <div class="profile-pic-placeholder w-full h-full flex items-center justify-center text-3xl md:text-4xl bg-gradient-to-br from-pink-400 to-pink-300">📸</div>
+           <input type="file" accept="image/*" class="hidden profile-upload" onchange="handleProfileUpload(event, this)">
+          </div>
+          <div class="flex-1 min-w-0">
+           <input type="text" class="message-name bg-transparent font-bold text-pink-700 text-lg md:text-xl w-full focus:outline-none border-b-2 border-pink-300 focus:border-pink-500" value="Grandma">
+          </div>
+         </div>
+         <textarea class="message-text flex-1 bg-white bg-opacity-60 text-pink-600 font-medium text-sm md:text-base rounded-lg p-3 focus:outline-none focus:bg-opacity-100 resize-none" rows="4" placeholder="Enter message...">My darling, I'm so proud of the person you've become. May this year bring you joy, success, and endless happiness. You are so special to all of us! 🌹</textarea>
+         <div class="flex flex-col sm:flex-row gap-2">
+          <label class="flex-1 flex items-center justify-center gap-2 bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer"> 🎙️ <span class="hidden sm:inline">Upload Voice</span> <input type="file" accept="audio/*" class="hidden voice-upload" onchange="handleVoiceUpload(event, this)"> </label> 
+          <button class="delete-message px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-lg text-sm font-semibold transition-colors">Delete</button>
+         </div>
+         <div class="voice-status text-xs text-gray-500 hidden">Voice uploaded ✓</div>
+        </div>
+       </div>
+       <!-- Person 4 -->
+       <div class="message-card bg-gradient-to-br from-pink-100 to-pink-50 rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex flex-col gap-4 h-full">
+         <div class="flex items-start gap-3">
+          <div class="profile-pic-container w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex-shrink-0 overflow-hidden cursor-pointer hover:scale-110 transition-transform" onclick="triggerProfileUpload(this)">
+           <img src="" alt="Profile" class="profile-pic-img w-full h-full object-cover hidden">
+           <div class="profile-pic-placeholder w-full h-full flex items-center justify-center text-3xl md:text-4xl bg-gradient-to-br from-pink-400 to-pink-300">📸</div>
+           <input type="file" accept="image/*" class="hidden profile-upload" onchange="handleProfileUpload(event, this)">
+          </div>
+          <div class="flex-1 min-w-0">
+           <input type="text" class="message-name bg-transparent font-bold text-pink-700 text-lg md:text-xl w-full focus:outline-none border-b-2 border-pink-300 focus:border-pink-500" value="Sister">
+          </div>
+         </div>
+         <textarea class="message-text flex-1 bg-white bg-opacity-60 text-pink-600 font-medium text-sm md:text-base rounded-lg p-3 focus:outline-none focus:bg-opacity-100 resize-none" rows="4" placeholder="Enter message...">Happy birthday to my favorite person! Growing up with you has been the best gift ever. Here's to celebrating you and all the amazing things ahead! Love you tons! 💖</textarea>
+         <div class="flex flex-col sm:flex-row gap-2">
+          <label class="flex-1 flex items-center justify-center gap-2 bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer"> 🎙️ <span class="hidden sm:inline">Upload Voice</span> <input type="file" accept="audio/*" class="hidden voice-upload" onchange="handleVoiceUpload(event, this)"> </label> 
+          <button class="delete-message px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-lg text-sm font-semibold transition-colors">Delete</button>
+         </div>
+         <div class="voice-status text-xs text-gray-500 hidden">Voice uploaded ✓</div>
+        </div>
+       </div>
+      </div>
+      <!-- Add Message Button --> 
+      <button onclick="addNewMessage()" class="mt-8 w-full md:w-auto bg-gradient-to-r from-pink-500 to-pink-400 hover:from-pink-600 hover:to-pink-500 text-white font-bold py-3 px-8 rounded-lg transition-all">+ Add New Message</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE 4: PLAYLIST (Formerly Page 5) -->
+   <div id="page-playlist" class="page-transition hidden h-full w-full overflow-y-auto">
+    <div class="max-w-4xl mx-auto p-6">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+      <h2 class="title-main" style="font-size: 2.5rem; margin: 0;">Playlist 🎵</h2>
+      <button class="btn-secondary" onclick="goToPage(2)">← Back</button>
+     </div>
+     <!-- Playlists List View -->
+     <div id="playlists-list-view" class="card">
+      <h3 class="subtitle text-xl mb-6">Your Playlists</h3>
+      <div id="playlists-container">
+       <p style="color: #999; text-align: center; padding: 40px;">No playlists yet</p>
+      </div>
+      <button class="btn-primary" id="create-playlist-btn" onclick="showCreatePlaylistModal()" style="margin-top: 20px;">+ Create Playlist</button>
+     </div>
+     <!-- Playlist Detail View (hidden by default) -->
+     <div id="playlist-detail-view" class="hidden">
+      <button class="btn-secondary" onclick="backToPlaylistList()" style="margin-bottom: 20px;">← Back to Playlists</button>
+      <div class="card">
+       <h3 class="subtitle text-xl mb-6" id="playlist-detail-title">Playlist</h3>
+       <div id="youtube-links-container" style="margin-bottom: 20px;"></div>
+       <div id="add-link-section" style="margin-bottom: 20px;">
+        <input type="text" id="youtube-url-input" class="youtube-input" placeholder="Enter YouTube URL..."> 
+        <button class="btn-primary" id="add-link-btn" onclick="addYoutubeLink()" style="width: 100%; margin-bottom: 10px;">+ Add Link</button>
+       </div>
+       <button class="btn-secondary" id="save-playlist-btn" onclick="savePlaylist()" style="width: 100%; display: none;">Save &amp; Back</button>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- Create Playlist Modal -->
+   <div id="create-playlist-modal" class="modal-overlay">
+    <div class="modal-content">
+     <h3 class="subtitle text-xl mb-4">Create Playlist</h3>
+     <input type="text" id="playlist-name-input" placeholder="Enter playlist name..." class="youtube-input">
+     <div style="display: flex; gap: 10px;">
+      <button class="btn-secondary" onclick="closeCreatePlaylistModal()" style="flex: 1;">Cancel</button> 
+      <button class="btn-primary" onclick="createNewPlaylist()" style="flex: 1;">Create</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      celebrant_name: "Friend!",
+      page1_title: "Memories",
+      page2_title: "From Our Hearts",
+      page3_title: "Birthday Soundtrack"
+    };
+    
+    let currentPage = 1;
+    let solvedPuzzles = new Set();
+    let playlists = [];
+    let messages = [];
+    let currentPlaylistId = null;
+    let isSharedView = false;
+    
+    // ===== SCRAMBLED PUZZLE LOGIC =====
+    const correctAnswers = {
+      '1': 'HAPPY',
+      '2': 'BIRTHDAY',
+      '4': 'LEYAN',
+      '5': 'LOVE'
+    };
+    
+    function handleScrambleLetterClick(button) {
+      const letter = button.textContent;
+      const container = button.closest('.bg-white');
+      const answerInput = container.querySelector('input[id^="answer-"]');
+      const inputNum = answerInput.id.match(/\d+/)[0];
+      
+      if (button.dataset.used === 'true') {
+        // Remove last occurrence of this letter
+        const lastIndex = answerInput.value.lastIndexOf(letter);
+        if (lastIndex > -1) {
+          answerInput.value = answerInput.value.slice(0, lastIndex) + answerInput.value.slice(lastIndex + 1);
+        }
+        button.dataset.used = 'false';
+        button.classList.remove('opacity-50', 'scale-95');
+      } else {
+        answerInput.value += letter;
+        button.dataset.used = 'true';
+        button.classList.add('opacity-50', 'scale-95');
+      }
+      
+      // Check if answer is correct
+      if (answerInput.value === correctAnswers[inputNum]) {
+        checkPuzzleAnswer(inputNum, correctAnswers[inputNum]);
+      }
+    }
+    
+    function checkPuzzleAnswer(num, correctAnswer) {
+      const answerInput = document.getElementById('answer-' + num);
+      
+      if (answerInput.value === correctAnswer) {
+        solvedPuzzles.add(num);
+        answerInput.classList.add('bg-green-100', 'border-green-500');
+        answerInput.setAttribute('disabled', 'true');
+        
+        const container = answerInput.closest('.bg-white');
+        const buttons = container.querySelectorAll('.scramble-letter');
+        buttons.forEach(btn => {
+          btn.disabled = true;
+          btn.classList.add('opacity-50');
+        });
+        
+        setTimeout(() => {
+          const allPuzzles = [1, 2, 4, 5];
+          const nextPuzzleIndex = allPuzzles.indexOf(parseInt(num)) + 1;
+          
+          if (nextPuzzleIndex < allPuzzles.length) {
+            const nextPuzzleNum = allPuzzles[nextPuzzleIndex];
+            const nextPuzzleElement = document.getElementById('answer-' + nextPuzzleNum).closest('.bg-white');
+            nextPuzzleElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            checkAllAnswers();
+          }
+        }, 600);
+      } else {
+        answerInput.classList.add('shake');
+        setTimeout(() => answerInput.classList.remove('shake'), 400);
+      }
+    }
+    
+    function checkAllAnswers() {
+      if (solvedPuzzles.size === 4) {
+        createConfettiAndCake();
+      }
+    }
+    
+    // ===== CONFETTI & CELEBRATION =====
+    function createConfetti() {
+      const container = document.getElementById('confetti-container');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      const colors = ['#ec4899', '#f472b6', '#fbcfe8', '#fbbf24'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 4 + 's';
+        confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+        
+        if (Math.random() > 0.5) {
+          confetti.style.borderRadius = '50%';
+        }
+        
+        container.appendChild(confetti);
+      }
+    }
+    
+    function createConfettiAndCake() {
+      createConfetti();
+      goToPage(2);
+    }
+    
+    // ===== PAGE NAVIGATION =====
+    function goToPage(pageNum) {
+      // Updated pages array to reflect removed gallery
+      const pages = ['page-puzzle', 'page-celebration', 'page-messages', 'page-playlist'];
+      
+      pages.forEach(page => {
+        document.getElementById(page).classList.add('hidden');
+      });
+      
+      document.getElementById(pages[pageNum - 1]).classList.remove('hidden');
+      window.scrollTo(0, 0);
+      currentPage = pageNum;
+    }
+    
+    // ===== PROFILE & VOICE UPLOAD =====
+    function triggerProfileUpload(container) {
+      container.querySelector('.profile-upload').click();
+    }
+    
+    function handleProfileUpload(event, input) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const container = input.closest('.profile-pic-container');
+          const img = container.querySelector('.profile-pic-img');
+          const placeholder = container.querySelector('.profile-pic-placeholder');
+          
+          img.src = e.target.result;
+          img.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+          // persist this message card (profile image)
+          const card = input.closest('.message-card');
+          if (card) saveMessageFromCard(card);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    // ===== PLAYLIST FUNCTIONS =====
+    function showToast(message) {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+        toast.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: #ff1493; color: white; padding: 15px 25px; border-radius: 50px; z-index: 1000; opacity: 0; transition: all 0.3s ease;';
+      }
+      
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(100px)';
+      }, 3000);
+    }
+
+    // ===== IndexedDB helper for persistent large storage =====
+    let dbPromise = null;
+
+    function openBirthdayDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open('birthdayDB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('playlists')) db.createObjectStore('playlists', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('messages')) db.createObjectStore('messages', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return dbPromise;
+    }
+
+    function idbPut(storeName, value) {
+      return openBirthdayDB().then(db => new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const r = store.put(value);
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      }));
+    }
+
+    function idbGetAll(storeName) {
+      return openBirthdayDB().then(db => new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const r = store.getAll();
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      }));
+    }
+
+    function idbDelete(storeName, key) {
+      return openBirthdayDB().then(db => new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const r = store.delete(key);
+        r.onsuccess = () => resolve();
+        r.onerror = () => reject(r.error);
+      }));
+    }
+
+    function idbClear(storeName) {
+      return openBirthdayDB().then(db => new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        const store = tx.objectStore(storeName);
+        const r = store.clear();
+        r.onsuccess = () => resolve();
+        r.onerror = () => reject(r.error);
+      }));
+    }
+
+    async function loadInitialDataFromDB() {
+      try {
+        const dbPlaylists = await idbGetAll('playlists');
+        if (dbPlaylists && dbPlaylists.length) {
+          playlists = dbPlaylists;
+          renderPlaylistList();
+        }
+
+        // load saved messages
+        const dbMessages = await idbGetAll('messages');
+        if (dbMessages && dbMessages.length) {
+          messages = dbMessages;
+          renderMessages();
+        } else {
+          // give existing static message cards an id so uploads can persist later
+          document.querySelectorAll('.message-card').forEach(card => {
+            if (!card.dataset.id) card.dataset.id = 'message-' + (Date.now() + Math.floor(Math.random()*10000));
+            // save initial static card content into DB so it's persistent
+            saveMessageFromCard(card);
+          });
+        }
+      } catch (e) {
+        console.error('Error loading DB data:', e);
+      }
+    }
+
+    function savePlaylistState() {
+      (async () => {
+        try {
+          await idbClear('playlists');
+          for (const p of playlists) {
+            await idbPut('playlists', p);
+          }
+        } catch (e) {
+          console.error('Failed saving playlists to DB:', e);
+        }
+      })();
+    }
+
+    // ===== MESSAGES PERSISTENCE HELPERS =====
+    function renderMessages() {
+      const container = document.getElementById('messages-container');
+      if (!container) return;
+      container.innerHTML = '';
+      messages.forEach(msg => {
+        const card = document.createElement('div');
+        card.id = msg.id;
+        card.className = 'message-card bg-gradient-to-br from-pink-200 to-pink-100 rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow';
+        card.dataset.id = msg.id;
+
+                const imgHidden = msg.profileImage ? '' : 'hidden';
+        const placeholderHidden = msg.profileImage ? 'hidden' : '';
+        const profileHtml = `
+          <img src="${msg.profileImage || ''}" alt="Profile" class="profile-pic-img w-full h-full object-cover ${imgHidden}">
+          <div class="profile-pic-placeholder w-full h-full flex items-center justify-center text-3xl md:text-4xl bg-gradient-to-br from-pink-400 to-pink-300 ${placeholderHidden}">📸</div>
+        `;
+        const voiceHtml = msg.voiceUrl ? `<div class="voice-status text-xs text-gray-500"><audio controls src="${msg.voiceUrl}" style="width:100%;height:40px;border-radius:10px;margin-top:10px"></audio></div>` : `<div class="voice-status text-xs text-gray-500 hidden">Voice uploaded ✓</div>`;
+
+        card.innerHTML = `
+        <div class="flex flex-col gap-4 h-full">
+         <div class="flex items-start gap-3">
+          <div class="profile-pic-container w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex-shrink-0 overflow-hidden cursor-pointer hover:scale-110 transition-transform" onclick="triggerProfileUpload(this)">
+           ${profileHtml}
+           <input type="file" accept="image/*" class="hidden profile-upload" onchange="handleProfileUpload(event, this)">
+          </div>
+          <div class="flex-1 min-w-0">
+           <input type="text" class="message-name bg-transparent font-bold text-pink-700 text-lg md:text-xl w-full focus:outline-none border-b-2 border-pink-300 focus:border-pink-500" value="${escapeHtml(msg.name || '')}">
+          </div>
+         </div>
+         <textarea class="message-text flex-1 bg-white bg-opacity-60 text-pink-600 font-medium text-sm md:text-base rounded-lg p-3 focus:outline-none focus:bg-opacity-100 resize-none" rows="4" placeholder="Enter message...">${escapeHtml(msg.text || '')}</textarea>
+         <div class="flex flex-col sm:flex-row gap-2">
+          <label class="flex-1 flex items-center justify-center gap-2 bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer"> 🎙️ <span class="hidden sm:inline">Upload Voice</span> <input type="file" accept="audio/*" class="hidden voice-upload" onchange="handleVoiceUpload(event, this)"> </label>
+          <button class="delete-message px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-lg text-sm font-semibold transition-colors" onclick="deleteMessage('${msg.id}')">Delete</button>
+         </div>
+         ${voiceHtml}
+        </div>
+        `;
+
+
+
+        container.appendChild(card);
+      });
+    }
+
+    function saveMessageFromCard(card) {
+      if (!card) return;
+      const id = card.dataset.id || ('message-' + Date.now());
+      card.dataset.id = id;
+      const name = (card.querySelector('.message-name') || {}).value || '';
+      const text = (card.querySelector('.message-text') || {}).value || '';
+      const imgEl = card.querySelector('.profile-pic-img');
+      const profileImage = imgEl && !imgEl.classList.contains('hidden') ? imgEl.src : null;
+      const audioEl = card.querySelector('audio');
+      const voiceUrl = audioEl ? audioEl.src : (card.dataset.voiceUrl || null);
+
+      const message = { id, name, text, profileImage, voiceUrl, updatedAt: Date.now() };
+      idbPut('messages', message).then(() => {
+        const idx = messages.findIndex(m => m.id === id);
+        if (idx === -1) messages.push(message); else messages[idx] = message;
+        showToast('Message saved');
+      }).catch(e => console.error('save message failed', e));
+    }
+
+    function escapeHtml(s) {
+      return (s || '').toString().replace(/[&<>\"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c];
+      });
+    }
+
+    function renderPlaylistList() {
+      const container = document.getElementById('playlists-container');
+      document.getElementById('playlists-list-view').classList.remove('hidden');
+      document.getElementById('playlist-detail-view').classList.add('hidden');
+      
+      if (playlists.length === 0) {
+        container.innerHTML = '<p style="color: #999; text-align: center; padding: 40px;">No playlists yet</p>';
+        return;
+      }
+      
+      if (!isSharedView) {
+        document.getElementById('create-playlist-btn').style.display = 'block';
+      } else {
+        document.getElementById('create-playlist-btn').style.display = 'none';
+      }
+      
+      container.innerHTML = playlists.map((playlist, index) => `
+        <div class="playlist-item" onclick="openPlaylist(${index})">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div class="subtitle" style="margin: 0;">📋 ${playlist.name}</div>
+              <div style="color: #999; font-size: 0.9rem; margin-top: 5px;">${playlist.youtubeUrls ? playlist.youtubeUrls.length : 0} / 10 links</div>
+            </div>
+            ${!isSharedView ? `<button class="btn-secondary" style="padding: 5px 10px; font-size: 0.9rem;" onclick="event.stopPropagation(); deletePlaylist(${index})">Delete</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPlaylist(index) {
+      if (isSharedView) return;
+      
+      currentPlaylistId = playlists[index].id;
+      document.getElementById('playlists-list-view').classList.add('hidden');
+      document.getElementById('playlist-detail-view').classList.remove('hidden');
+      
+      renderPlaylistDetail(index);
+    }
+
+    function renderPlaylistDetail(index) {
+      const playlist = playlists[index];
+      document.getElementById('playlist-detail-title').textContent = `📋 ${playlist.name}`;
+      
+      const linksContainer = document.getElementById('youtube-links-container');
+      if (!playlist.youtubeUrls || playlist.youtubeUrls.length === 0) {
+        linksContainer.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">No links added yet</p>';
+      } else {
+        linksContainer.innerHTML = playlist.youtubeUrls.map((url, linkIndex) => `
+          <div style="background: #fce7f3; border-radius: 10px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" style="color: #ff1493; text-decoration: underline; flex: 1; word-break: break-all; font-size: 0.9rem;">
+              ${url.substring(0, 60)}...
+            </a>
+            <button class="btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; margin-left: 10px;" onclick="removeYoutubeLink(${index}, ${linkIndex})">✕</button>
+          </div>
+        `).join('');
+      }
+      
+      const addSection = document.getElementById('add-link-section');
+      const saveBtn = document.getElementById('save-playlist-btn');
+      
+      const isFull = playlist.youtubeUrls && playlist.youtubeUrls.length >= 10;
+      addSection.style.display = isFull ? 'none' : 'block';
+      saveBtn.style.display = 'block';
+      
+      document.getElementById('youtube-url-input').value = '';
+    }
+
+    function addYoutubeLink() {
+      const input = document.getElementById('youtube-url-input');
+      const url = input.value.trim();
+      
+      if (!url) {
+        showToast('Please enter a URL');
+        return;
+      }
+      
+      if (!url.includes('youtube.com') && !url.includes('youtu.be')) {
+        showToast('Please enter a valid YouTube URL');
+        return;
+      }
+      
+      const playlistIndex = playlists.findIndex(p => p.id === currentPlaylistId);
+      if (playlistIndex === -1) return;
+      
+      if (!playlists[playlistIndex].youtubeUrls) {
+        playlists[playlistIndex].youtubeUrls = [];
+      }
+      
+      if (playlists[playlistIndex].youtubeUrls.length >= 10) {
+        showToast('Maximum 10 links per playlist');
+        return;
+      }
+      
+      playlists[playlistIndex].youtubeUrls.push(url);
+      renderPlaylistDetail(playlistIndex);
+      savePlaylistState();
+      showToast('Link added!');
+    }
+
+    function removeYoutubeLink(playlistIndex, linkIndex) {
+      playlists[playlistIndex].youtubeUrls.splice(linkIndex, 1);
+      renderPlaylistDetail(playlistIndex);
+      savePlaylistState();
+      showToast('Link removed');
+    }
+
+    function savePlaylist() {
+      savePlaylistState();
+      backToPlaylistList();
+      showToast('Playlist saved!');
+    }
+
+    function backToPlaylistList() {
+      renderPlaylistList();
+    }
+
+    function showCreatePlaylistModal() {
+      if (playlists.length >= 10) {
+        showToast('Maximum 10 playlists');
+        return;
+      }
+      document.getElementById('create-playlist-modal').classList.add('active');
+    }
+
+    function closeCreatePlaylistModal() {
+      document.getElementById('create-playlist-modal').classList.remove('active');
+    }
+
+    function createNewPlaylist() {
+      const input = document.getElementById('playlist-name-input');
+      const name = input.value.trim();
+      
+      if (!name) {
+        showToast('Please enter a name');
+        return;
+      }
+      
+      playlists.push({
+        id: Date.now(),
+        name: name,
+        youtubeUrls: []
+      });
+      
+      savePlaylistState();
+      closeCreatePlaylistModal();
+      renderPlaylistList();
+      showToast(`Playlist "${name}" created!`);
+      input.value = '';
+    }
+
+    function deletePlaylist(index) {
+      const name = playlists[index].name;
+      playlists.splice(index, 1);
+      savePlaylistState();
+      renderPlaylistList();
+      showToast(`Playlist "${name}" deleted`);
+    }
+
+    // ===== VOICENOTE FUNCTIONS =====
+    function handleVoiceUpload(event, element) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = (e) => {
+          const card = element.closest('.message-card');
+          const container = card.querySelector('.voice-status');
+          
+          container.innerHTML = '';
+          
+          const audio = document.createElement('audio');
+          audio.controls = true;
+          audio.src = e.target.result;
+          audio.style.width = '100%';
+          audio.style.height = '40px';
+          audio.style.marginTop = '10px';
+          audio.style.borderRadius = '10px';
+          
+          container.appendChild(audio);
+          container.classList.remove('hidden');
+          
+          card.dataset.voiceUrl = e.target.result;
+          // persist this message (voice note)
+          saveMessageFromCard(card);
+        };
+        
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    function addNewMessage() {
+      const container = document.getElementById('messages-container');
+      const cardId = 'message-' + Date.now();
+
+      const message = {
+        id: cardId,
+        name: '',
+        text: '',
+        profileImage: null,
+        voiceUrl: null,
+        createdAt: Date.now()
+      };
+
+      messages.push(message);
+      idbPut('messages', message).catch(e => console.error('Failed to save new message', e));
+
+      const newCard = document.createElement('div');
+      const colors = [
+        'from-pink-200 to-pink-100',
+        'from-pink-100 to-pink-50'
+      ];
+      const colorClass = colors[container.children.length % 2];
+
+      newCard.id = cardId;
+      newCard.dataset.id = cardId;
+      newCard.className = `message-card bg-gradient-to-br ${colorClass} rounded-3xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow`;
+
+      newCard.innerHTML = `
+        <div class="flex flex-col gap-4 h-full">
+          <div class="flex items-start gap-3">
+            <div class="profile-pic-container w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex-shrink-0 overflow-hidden cursor-pointer hover:scale-110 transition-transform" onclick="triggerProfileUpload(this)">
+              <img src="" alt="Profile" class="profile-pic-img w-full h-full object-cover hidden">
+              <div class="profile-pic-placeholder w-full h-full flex items-center justify-center text-3xl md:text-4xl bg-gradient-to-br from-pink-400 to-pink-300">📸</div>
+              <input type="file" accept="image/*" class="hidden profile-upload" onchange="handleProfileUpload(event, this)">
+            </div>
+            <div class="flex-1 min-w-0">
+              <input type="text" class="message-name bg-transparent font-bold text-pink-700 text-lg md:text-xl w-full focus:outline-none border-b-2 border-pink-300 focus:border-pink-500" placeholder="Friend's name" value="">
+            </div>
+          </div>
+          
+          <textarea class="message-text flex-1 bg-white bg-opacity-60 text-pink-600 font-medium text-sm md:text-base rounded-lg p-3 focus:outline-none focus:bg-opacity-100 resize-none" rows="4" placeholder="Enter message..."></textarea>
+          
+          <div class="flex flex-col sm:flex-row gap-2">
+            <label class="flex-1 flex items-center justify-center gap-2 bg-pink-400 hover:bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer">
+              🎙️ <span class="hidden sm:inline">Upload Voice</span>
+              <input type="file" accept="audio/*" class="hidden voice-upload" onchange="handleVoiceUpload(event, this)">
+            </label>
+            <button class="delete-message px-4 py-2 bg-red-400 hover:bg-red-500 text-white rounded-lg text-sm font-semibold transition-colors" onclick="deleteMessage('${cardId}')">Delete</button>
+          </div>
+          
+          <div class="voice-status text-xs text-gray-500 hidden">Voice uploaded ✓</div>
+        </div>
+      `;
+
+      container.appendChild(newCard);
+    }
+    
+    async function deleteMessage(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.remove();
+      try {
+        await idbDelete('messages', cardId);
+        messages = messages.filter(m => m.id !== cardId);
+        showToast('Message deleted');
+      } catch (e) {
+        console.error('Failed deleting message from DB', e);
+      }
+    }
+    
+    // ===== INITIALIZE =====
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.querySelectorAll('.scramble-letter').forEach(btn => {
+        btn.addEventListener('click', function() {
+          handleScrambleLetterClick(this);
+        });
+      });
+
+      try {
+        await openBirthdayDB();
+        await loadInitialDataFromDB();
+      } catch (e) {
+        console.error('Failed initializing DB:', e);
+      }
+
+      // save message cards when inputs lose focus (so edits persist)
+      const messagesContainer = document.getElementById('messages-container');
+      if (messagesContainer) {
+        messagesContainer.addEventListener('focusout', (ev) => {
+          const card = ev.target.closest && ev.target.closest('.message-card');
+          if (card) saveMessageFromCard(card);
+        });
+
+        // delegate clicks for delete buttons inside messages (handles static and dynamic cards)
+        messagesContainer.addEventListener('click', (ev) => {
+          const btn = ev.target.closest && ev.target.closest('.delete-message');
+          if (btn) {
+            const card = btn.closest && btn.closest('.message-card');
+            if (card) deleteMessage(card.dataset.id || card.id);
+          }
+        });
+      }
+
+      window.addEventListener('beforeunload', () => {
+        savePlaylistState();
+      });
+    });
+
+    
+    
+    
+    // ===== SDK CONFIG =====
+    async function onConfigChange(config) {}
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["celebrant_name", config.celebrant_name || defaultConfig.celebrant_name],
+        ["page1_title", config.page1_title || defaultConfig.page1_title],
+        ["page2_title", config.page2_title || defaultConfig.page2_title],
+        ["page3_title", config.page3_title || defaultConfig.page3_title]
+      ]);
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ </body>
